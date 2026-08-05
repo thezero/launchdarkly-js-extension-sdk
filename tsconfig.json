@@ -34,6 +34,11 @@
     "types": ["chrome-types/_all", "jest"],
     "typeRoots": ["./src/typings", "./node_modules/@types"],
     "baseUrl": ".",
+    // The OpenFeature entry point imports the main entry by package name so that webpack can treat
+    // it as an external instead of bundling a second copy of the LaunchDarkly client.
+    "paths": {
+      "@outreach/launchdarkly-js-extension-sdk": ["./src/index.ts"]
+    },
 
     "rootDir": "./src",
     "outDir": "./dist"
